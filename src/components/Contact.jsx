@@ -1,64 +1,63 @@
-import React from 'react'
+import { motion } from 'framer-motion'
+import { fadeInUp } from '../utils/animations'
+import SectionTitle from './ui/SectionTitle'
+import { contactCards } from '../data/contact'
 import './Contact.css'
 
 const Contact = () => {
-  const contactInfo = [
-    {
-      icon: '📧',
-      title: 'Email',
-      value: 'luizpwmelo@gmail.com',
-      link: 'mailto:luizpwmelo@gmail.com'
-    },
-    {
-      icon: '📱',
-      title: 'Telefone',
-      value: '(47) 99160-2144',
-      link: 'tel:+5547991602144'
-    },
-    {
-      icon: '📍',
-      title: 'Localização',
-      value: 'Blumenau, SC - Brasil',
-      link: null
-    },
-    {
-      icon: '💼',
-      title: 'LinkedIn',
-      value: 'Luiz Henrique de Melo',
-      link: 'https://www.linkedin.com/in/luiz-henrique-de-melo-2436b0191'
-    }
-  ]
-
   return (
     <section id="contact" className="contact">
       <div className="container">
-        <h2 className="section-title">Contato</h2>
-        <p className="contact-intro">
-          Estou sempre aberto a novos desafios e oportunidades. Entre em contato!
-        </p>
+        <SectionTitle>Contato</SectionTitle>
 
-        <div className="contact-content-centered">
-          <div className="info-cards">
-            {contactInfo.map((info, index) => (
-              <div key={index} className="info-card">
-                <span className="info-icon">{info.icon}</span>
-                <div className="info-details">
-                  <h4>{info.title}</h4>
-                  {info.link ? (
-                    <a
-                      href={info.link}
-                      target={info.link.startsWith('http') ? '_blank' : '_self'}
-                      rel="noopener noreferrer"
-                    >
-                      {info.value}
-                    </a>
-                  ) : (
-                    <p>{info.value}</p>
-                  )}
+        <motion.p
+          className="contact-subtitle"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          variants={fadeInUp}
+          custom={1}
+        >
+          Sempre aberto a novos desafios e oportunidades. Vamos conversar!
+        </motion.p>
+
+        <div className="contact-grid">
+          {contactCards.map((card, i) => (
+            <motion.div
+              key={i}
+              className={`contact-card contact-card--${card.color}`}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-40px" }}
+              variants={fadeInUp}
+              custom={i + 2}
+              whileHover={{ y: -6, transition: { duration: 0.3 } }}
+            >
+              {card.link ? (
+                <a
+                  href={card.link}
+                  target={card.link.startsWith('http') ? '_blank' : '_self'}
+                  rel="noopener noreferrer"
+                  className="contact-card-link"
+                >
+                  <span className="contact-card-icon">{card.icon}</span>
+                  <div className="contact-card-info">
+                    <h4>{card.title}</h4>
+                    <p>{card.value}</p>
+                  </div>
+                  <span className="contact-card-arrow">→</span>
+                </a>
+              ) : (
+                <div className="contact-card-link">
+                  <span className="contact-card-icon">{card.icon}</span>
+                  <div className="contact-card-info">
+                    <h4>{card.title}</h4>
+                    <p>{card.value}</p>
+                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              )}
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

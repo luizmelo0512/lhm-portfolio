@@ -1,111 +1,206 @@
+/* ========================================
+   Hero Section — Immersive "Oceanic Tech"
+   ======================================== */
+
 .hero {
   min-height: 100vh;
   display: flex;
   align-items: center;
   padding-top: 80px;
-  background: var(--primary-dark);
-  background-image:
-    radial-gradient(circle at 20% 50%, rgba(14, 165, 233, 0.1) 0%, transparent 50%),
-    radial-gradient(circle at 80% 80%, rgba(6, 182, 212, 0.08) 0%, transparent 50%);
-  color: var(--text-primary);
+  background: var(--bg-deep);
   position: relative;
   overflow: hidden;
 }
 
-.hero::before {
-  content: '';
+/* ---- Animated Background Orbs ---- */
+.hero-bg-orbs {
   position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+}
+
+.orb-1 {
   width: 600px;
   height: 600px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(14, 165, 233, 0.15) 0%, transparent 70%);
-  top: -300px;
-  right: -200px;
-  animation: float 6s ease-in-out infinite;
-  filter: blur(60px);
+  background: radial-gradient(circle, rgba(0, 210, 255, 0.12) 0%, transparent 70%);
+  top: -200px;
+  right: -100px;
+  animation: orbFloat1 8s ease-in-out infinite;
 }
 
-.hero::after {
-  content: '';
-  position: absolute;
+.orb-2 {
   width: 500px;
   height: 500px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(6, 182, 212, 0.12) 0%, transparent 70%);
-  bottom: -250px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+  bottom: -200px;
   left: -150px;
-  animation: float 8s ease-in-out infinite reverse;
-  filter: blur(60px);
+  animation: orbFloat2 10s ease-in-out infinite;
 }
 
+.orb-3 {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(0, 128, 179, 0.1) 0%, transparent 70%);
+  top: 40%;
+  left: 50%;
+  animation: orbFloat3 12s ease-in-out infinite;
+}
+
+/* ---- Grid Pattern ---- */
+.hero-grid-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 210, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 210, 255, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 0;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+}
+
+/* ---- Content Layout ---- */
 .hero-content {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.2fr 1fr;
   gap: 4rem;
   align-items: center;
   position: relative;
   z-index: 1;
 }
 
+/* ---- Text Area ---- */
 .hero-text {
-  animation: fadeInUp 1s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.hero-greeting {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
 }
 
 .hero-title {
-  font-size: 3rem;
-  margin-bottom: 0.5rem;
-  line-height: 1.1;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  margin-bottom: 1.25rem;
+  margin-top: 1.25rem;
+  line-height: 1.05;
 }
 
-.highlight {
+.hero-name {
+  display: block;
+  font-size: clamp(2rem, 9vw, 4rem);
+  color: var(--text-primary);
+}
+
+.hero-surname {
+  display: block;
+  font-size: clamp(2rem, 9vw, 4rem);
   background: var(--gradient-gold);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  display: block;
-  filter: drop-shadow(0 0 20px rgba(251, 191, 36, 0.3));
+  filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.3));
 }
 
-.hero-subtitle {
-  font-size: 1.5rem;
+.hero-role {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.role-label {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.role-divider {
+  color: var(--text-muted);
+  font-weight: 300;
+}
+
+.role-stack {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.hero-description {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  max-width: 520px;
   margin-bottom: 2rem;
-  color: var(--primary-color);
+}
+
+.hero-description strong {
+  color: var(--primary-light);
   font-weight: 600;
 }
 
-.hero-info {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  margin-bottom: 2rem;
-  padding: 1.5rem;
-  background: rgba(21, 27, 50, 0.5);
-  border: 1px solid rgba(14, 165, 233, 0.2);
-  border-radius: 12px;
-  backdrop-filter: blur(10px);
-}
-
-.info-item {
+/* ---- Stats Bar ---- */
+.hero-stats {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+  padding: 1.25rem 1.75rem;
+  background: rgba(18, 20, 26, 0.7);
+  border: 1px solid rgba(0, 210, 255, 0.1);
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  max-width: fit-content;
 }
 
-.info-label {
-  color: var(--text-secondary);
-  font-size: 0.95rem;
-  min-width: 120px;
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.stat-number {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  color: var(--accent);
+  filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.3));
+}
+
+.stat-label {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
   font-weight: 500;
 }
 
-.info-value {
-  color: var(--text-primary);
-  font-size: 1rem;
-  font-weight: 600;
+.stat-divider {
+  width: 1px;
+  height: 36px;
+  background: rgba(0, 210, 255, 0.15);
 }
 
+/* ---- Buttons ---- */
 .hero-buttons {
   display: flex;
   gap: 1rem;
@@ -113,205 +208,351 @@
 }
 
 .btn {
-  padding: 1rem 2.5rem;
-  font-size: 1rem;
+  padding: 0.875rem 2rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
   font-weight: 600;
   border-radius: 12px;
   cursor: pointer;
   transition: var(--transition);
   text-decoration: none;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   position: relative;
   overflow: hidden;
 }
 
 .btn-primary {
-  background: var(--gradient-primary);
-  color: var(--primary-dark);
+  background: var(--gradient-ocean);
+  color: var(--bg-deep);
   font-weight: 700;
-  box-shadow: var(--shadow-neon);
-  border: 1px solid rgba(14, 165, 233, 0.3);
+  box-shadow: var(--shadow-glow-cyan);
+  border: 1px solid rgba(0, 210, 255, 0.3);
 }
 
 .btn-primary:hover {
   transform: translateY(-3px);
-  box-shadow: var(--shadow-neon-strong);
-  border-color: rgba(14, 165, 233, 0.6);
+  box-shadow: var(--shadow-glow-cyan-strong);
+  border-color: rgba(0, 210, 255, 0.6);
 }
 
-.btn-secondary {
-  background: rgba(14, 165, 233, 0.1);
+.btn-primary svg {
+  transition: transform 0.3s ease;
+}
+
+.btn-primary:hover svg {
+  transform: translateX(4px);
+}
+
+.btn-ghost {
+  background: rgba(0, 210, 255, 0.06);
   backdrop-filter: blur(10px);
-  color: var(--primary-color);
-  border: 2px solid rgba(14, 165, 233, 0.3);
+  color: var(--primary);
+  border: 1.5px solid rgba(0, 210, 255, 0.2);
 }
 
-.btn-secondary:hover {
-  background: rgba(14, 165, 233, 0.2);
-  border-color: var(--primary-color);
+.btn-ghost:hover {
+  background: rgba(0, 210, 255, 0.12);
+  border-color: var(--primary);
   transform: translateY(-3px);
-  box-shadow: var(--shadow-neon);
+  box-shadow: var(--shadow-glow-cyan);
 }
 
-.hero-image {
+/* ---- Visual / Trident Emblem ---- */
+.hero-visual {
   display: flex;
   justify-content: center;
-  animation: fadeInRight 1s ease;
+  align-items: center;
 }
 
-.hero-avatar {
+.visual-container {
   position: relative;
-  animation: float 3s ease-in-out infinite;
-}
-
-.avatar-placeholder {
-  width: 320px;
-  height: 320px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, rgba(10, 14, 39, 0.8) 0%, rgba(15, 22, 41, 0.9) 100%);
-  backdrop-filter: blur(20px);
+  width: 340px;
+  height: 340px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 5.5rem;
-  font-weight: 900;
-  letter-spacing: 0.05em;
-  color: transparent;
-  background-clip: text;
-  -webkit-background-clip: text;
-  border: 4px solid transparent;
-  background-image:
-    linear-gradient(135deg, rgba(10, 14, 39, 0.8) 0%, rgba(15, 22, 41, 0.9) 100%),
-    var(--gradient-primary);
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
-  box-shadow:
-    0 25px 70px rgba(0, 0, 0, 0.6),
-    inset 0 0 60px rgba(14, 165, 233, 0.15),
-    0 0 50px rgba(14, 165, 233, 0.3),
-    0 0 100px rgba(6, 182, 212, 0.2);
-  animation: float 3s ease-in-out infinite;
+}
+
+.trident-emblem {
   position: relative;
-  overflow: hidden;
-}
-
-.avatar-placeholder::before {
-  content: 'LHM';
-  position: absolute;
-  background: var(--gradient-primary);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  font-size: 5.5rem;
-  font-weight: 900;
-  letter-spacing: 0.05em;
-  filter: drop-shadow(0 0 30px rgba(14, 165, 233, 0.6));
   z-index: 2;
+  animation: emblemFloat 4s ease-in-out infinite;
 }
 
-.avatar-placeholder::after {
+.trident-svg {
+  width: 140px;
+  height: auto;
+  filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.5)) drop-shadow(0 0 60px rgba(212, 175, 55, 0.2));
+}
+
+/* Orbiting rings */
+.orbit-ring {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border: 1px solid rgba(0, 210, 255, 0.12);
+  border-radius: 50%;
+  animation: orbitSpin 20s linear infinite;
+}
+
+.orbit-ring::after {
   content: '';
   position: absolute;
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(circle at 30% 30%, rgba(14, 165, 233, 0.2) 0%, transparent 60%);
+  top: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  background: var(--primary);
   border-radius: 50%;
-  animation: pulse 4s ease-in-out infinite;
+  box-shadow: 0 0 12px rgba(0, 210, 255, 0.6);
 }
 
-@keyframes pulse {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
+.orbit-ring-2 {
+  width: 240px;
+  height: 240px;
+  border-color: rgba(212, 175, 55, 0.1);
+  animation: orbitSpin 15s linear infinite reverse;
+}
+
+.orbit-ring-2::after {
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+}
+
+/* Floating particles */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.particle-1 {
+  width: 5px;
+  height: 5px;
+  background: var(--primary);
+  top: 15%;
+  right: 20%;
+  animation: particleFloat 3s ease-in-out infinite;
+  box-shadow: 0 0 10px rgba(0, 210, 255, 0.6);
+}
+
+.particle-2 {
+  width: 4px;
+  height: 4px;
+  background: var(--accent);
+  bottom: 25%;
+  left: 15%;
+  animation: particleFloat 4s ease-in-out infinite 1s;
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
+}
+
+.particle-3 {
+  width: 3px;
+  height: 3px;
+  background: var(--primary-light);
+  top: 60%;
+  right: 10%;
+  animation: particleFloat 3.5s ease-in-out infinite 0.5s;
+  box-shadow: 0 0 8px rgba(0, 210, 255, 0.5);
+}
+
+.particle-4 {
+  width: 6px;
+  height: 6px;
+  background: var(--accent-light);
+  top: 30%;
+  left: 10%;
+  animation: particleFloat 5s ease-in-out infinite 2s;
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.5);
+}
+
+/* ---- Animations ---- */
+@keyframes orbFloat1 {
+
+  0%,
+  100% {
+    transform: translate(0, 0);
   }
+
   50% {
-    opacity: 0.8;
-    transform: scale(1.05);
+    transform: translate(-30px, 30px);
   }
 }
 
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
+@keyframes orbFloat2 {
+
+  0%,
+  100% {
+    transform: translate(0, 0);
   }
-  to {
-    opacity: 1;
+
+  50% {
+    transform: translate(40px, -20px);
+  }
+}
+
+@keyframes orbFloat3 {
+
+  0%,
+  100% {
+    transform: translate(-50%, 0);
+  }
+
+  50% {
+    transform: translate(-50%, -40px);
+  }
+}
+
+@keyframes emblemFloat {
+
+  0%,
+  100% {
     transform: translateY(0);
   }
-}
 
-@keyframes fadeInRight {
-  from {
-    opacity: 0;
-    transform: translateX(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0);
-  }
   50% {
-    transform: translateY(-20px);
+    transform: translateY(-16px);
   }
 }
 
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes particleFloat {
+
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: translateY(-20px) scale(1.3);
+    opacity: 0.6;
+  }
+}
+
+/* ---- Responsive ---- */
 @media (max-width: 968px) {
   .hero-content {
     grid-template-columns: 1fr;
     text-align: center;
   }
 
-  .hero-title {
-    font-size: 2.5rem;
+  .hero-text {
+    align-items: center;
   }
 
-  .hero-subtitle {
-    font-size: 1.25rem;
+  .hero-greeting {
+    font-size: 1rem;
   }
 
-  .hero-info {
-    text-align: left;
+  .hero-role {
+    justify-content: center;
   }
 
-  .info-item {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.25rem;
+  .hero-description {
+    text-align: center;
+    max-width: 100%;
   }
 
-  .info-label {
-    min-width: auto;
+  .hero-stats {
+    margin: 0 auto 2rem;
   }
 
   .hero-buttons {
     justify-content: center;
   }
 
-  .avatar-placeholder {
-    width: 250px;
-    height: 250px;
-    font-size: 4rem;
+  .visual-container {
+    width: 280px;
+    height: 280px;
+  }
+
+  .trident-svg {
+    width: 110px;
+  }
+
+  .orbit-ring {
+    width: 240px;
+    height: 240px;
+  }
+
+  .orbit-ring-2 {
+    width: 190px;
+    height: 190px;
   }
 }
 
 @media (max-width: 576px) {
-  .hero-title {
-    font-size: 2rem;
+  .hero-role {
+    flex-direction: column;
+    gap: 0.5rem;
   }
 
-  .hero-subtitle {
-    font-size: 1.1rem;
+  .role-divider {
+    display: none;
   }
 
-  .avatar-placeholder {
-    width: 200px;
-    height: 200px;
-    font-size: 3rem;
+  .role-stack {
+    opacity: 0.8;
+  }
+
+  .hero-stats {
+    gap: 0.75rem;
+    padding: 1rem 0.5rem;
+    width: 100%;
+    justify-content: space-around;
+  }
+
+  .stat-number {
+    font-size: 1.25rem;
+  }
+
+  .stat-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.05em;
+  }
+
+  .stat-divider {
+    height: 28px;
+    background: rgba(0, 210, 255, 0.2);
+  }
+
+  .hero-buttons {
+    gap: 0.75rem;
+  }
+
+  .hero-buttons .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .visual-container {
+    width: 220px;
+    height: 220px;
+  }
+
+  .trident-svg {
+    width: 90px;
+  }
+
+  .orbit-ring {
+    width: 190px;
+    height: 190px;
+  }
+
+  .orbit-ring-2 {
+    width: 150px;
+    height: 150px;
   }
 }
